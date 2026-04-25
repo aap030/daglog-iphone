@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Daglog" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Daglog</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="app-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="app-icon-180.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">Daglog</h1>
+    <p class="app-sub">Eindtijd + bezigheid — lokaal op je telefoon, export voor op de Mac</p>
+  </header>
+
+  <section class="card" aria-label="Dag kiezen">
+    <label class="row-label" for="day">Dag (bestand op deze telefoon)</label>
+    <div class="row day-row">
+      <input type="date" id="day" class="input-day" />
+      <button type="button" class="btn secondary" id="btnToday" title="Vandaar">Vandaag</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Nieuwe regel">
+    <label class="row-label" for="activity">Bezigheid (einde van dit blok t.o.v. vorige tijd)</label>
+    <div class="autowrap">
+      <input
+        type="search"
+        id="activity"
+        class="input-text"
+        inputmode="text"
+        enterkeyhint="send"
+        autocomplete="off"
+        autocorrect="on"
+        placeholder="Bijv. plas, broodje eten, papa bellen"
+        list="known-list"
+        maxlength="2000"
+      />
+      <datalist id="known-list"></datalist>
+      <ul id="suggest" class="suggest" hidden></ul>
+    </div>
+    <label class="row-label" for="timeend">Eindtijd (standaard: nu)</label>
+    <div class="row time-row">
+      <input type="time" id="timeend" class="input-time" step="60" />
+      <button type="button" class="btn" id="btnNow">Tijd = nu</button>
+    </div>
+    <div class="checks">
+      <label class="check">
+        <input type="checkbox" id="saveActivity" checked />
+        <span>Bewaar deze tekst in de lijst met bekende bezigheden</span>
+      </label>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="btnAdd">Toevoegen aan vandaag</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Lijst van vandaag">
+    <h2 class="h2">Regels (van oud → nieuw)</h2>
+    <p class="hint">Eerste regel heeft vaak geen duur in de Mac-reken; dat volgt later.</p>
+    <ol id="lines" class="lines"></ol>
+    <p id="empty" class="empty">Nog geen regels. Voeg boven iets toe.</p>
+  </section>
+
+  <section class="card" aria-label="Bekende bezigheden">
+    <h2 class="h2">Bekende bezigheden (autocomplete)</h2>
+    <p class="hint">Afgestemd op stukken tekst die je eerder bewaarde.</p>
+    <ul id="knownPreview" class="known-preview"></ul>
+  </section>
+
+  <section class="card" aria-label="Placeholderlijst importeren">
+    <h2 class="h2">Placeholderlijst (eenmalig of opnieuw)</h2>
+    <p class="hint">
+      Plak hier de regels in dezelfde vorm als in je oorsprong: <code>8. bezigheid</code>, ertussen meestal <strong>ten minste twee spaties</strong> voor het volgende nummer. Regel
+      <code>Placeholderlijst</code> aan het begin mag. Daarna: <em>Importeer in autocomplete (merge)</em> — bestaande suggesties blijven; dubbele teksten worden samengenomen.
+    </p>
+    <label class="row-label" for="importPlaceholder">Jouw lijst</label>
+    <textarea id="importPlaceholder" class="export-box" rows="6" title="placeholderlijst" placeholder="8. Seks  9. Bus  10 Aankleden  …"></textarea>
+    <div class="actions">
+      <button type="button" class="btn primary" id="btnImportPlaceholders">Importeer in autocomplete (merge)</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Export">
+    <h2 class="h2">Export (plak, of .txt bestand)</h2>
+    <p class="hint">Download slaat de gekozen dag op als bestand <code>daglog-YYYY-MM-DD.txt</code> (handig voor iCloud of AirDrop naar de Mac).</p>
+    <div class="actions exp-actions">
+      <button type="button" class="btn" id="btnCopy">Kopieer tekst</button>
+      <button type="button" class="btn" id="btnDownloadTxt">Download als .txt</button>
+      <button type="button" class="btn secondary" id="btnSelect">Alles selecteren in veld</button>
+    </div>
+    <textarea id="exportBox" class="export-box" readonly rows="10" title="export"></textarea>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2 class="h2">Dag wissen (alleen deze dag op dit apparaat)</h2>
+    <button type="button" class="btn danger" id="btnClearDay">Verwijder regels van deze dag</button>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
