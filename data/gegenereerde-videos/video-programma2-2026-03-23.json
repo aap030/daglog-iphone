@@ -1,0 +1,391 @@
+{
+  "gemaakt_op": "2026-04-28T21:54:45",
+  "bron_csv": "/Volumes/sdKAARTJ/tijdvideografiek project/data kopie/tijd tabbellen v2 excel cvc /23-maart-2026_data_tijdsblokken_133331.csv",
+  "samenvatting": {
+    "blokken_totaal": 58,
+    "hoofdtitels_gematcht": 13,
+    "blokken_via_segmentmapping": 0,
+    "blokken_ongekoppeld": 43
+  },
+  "items": [
+    {
+      "hoofdtitel": "knuffelen (118)",
+      "totaal_minuten": 69.0,
+      "blokken": 2,
+      "premiere_waarde_som": 60.3,
+      "voorbeelden": [
+        "Knuffelen",
+        "Annelie kletsen en knuffelen"
+      ]
+    },
+    {
+      "hoofdtitel": "boodschappen",
+      "totaal_minuten": 57.0,
+      "blokken": 2,
+      "premiere_waarde_som": 54.3,
+      "voorbeelden": [
+        "Boodschappen",
+        "Boodschappen"
+      ]
+    },
+    {
+      "hoofdtitel": "meeting (95)",
+      "totaal_minuten": 46.0,
+      "blokken": 1,
+      "premiere_waarde_som": 35.7,
+      "voorbeelden": [
+        "Meeting kubo"
+      ]
+    },
+    {
+      "hoofdtitel": "slapen (36)",
+      "totaal_minuten": 45.0,
+      "blokken": 1,
+      "premiere_waarde_som": 35.4,
+      "voorbeelden": [
+        "slapen"
+      ]
+    },
+    {
+      "hoofdtitel": "plantjes wateren (25)",
+      "totaal_minuten": 18.0,
+      "blokken": 1,
+      "premiere_waarde_som": 22.4,
+      "voorbeelden": [
+        "Plantjes wateren"
+      ]
+    },
+    {
+      "hoofdtitel": "eten (11)",
+      "totaal_minuten": 13.0,
+      "blokken": 1,
+      "premiere_waarde_som": 19.0,
+      "voorbeelden": [
+        "eten"
+      ]
+    },
+    {
+      "hoofdtitel": "banaanpil (35)",
+      "totaal_minuten": 7.0,
+      "blokken": 1,
+      "premiere_waarde_som": 13.9,
+      "voorbeelden": [
+        "banaanpil"
+      ]
+    },
+    {
+      "hoofdtitel": "keukenblad",
+      "totaal_minuten": 7.0,
+      "blokken": 1,
+      "premiere_waarde_som": 13.9,
+      "voorbeelden": [
+        "Keukenblad filmend"
+      ]
+    },
+    {
+      "hoofdtitel": "Appen (67)",
+      "totaal_minuten": 6.0,
+      "blokken": 1,
+      "premiere_waarde_som": 12.9,
+      "voorbeelden": [
+        "Annelie appen en poepen"
+      ]
+    },
+    {
+      "hoofdtitel": "spiegel ophangen",
+      "totaal_minuten": 5.0,
+      "blokken": 1,
+      "premiere_waarde_som": 11.8,
+      "voorbeelden": [
+        "Grotere Spiegel ophangen filmend"
+      ]
+    },
+    {
+      "hoofdtitel": "tandenpoetsen",
+      "totaal_minuten": 5.0,
+      "blokken": 1,
+      "premiere_waarde_som": 11.8,
+      "voorbeelden": [
+        "tandenpoetsen"
+      ]
+    },
+    {
+      "hoofdtitel": "schoenen aan (76)",
+      "totaal_minuten": 2.0,
+      "blokken": 1,
+      "premiere_waarde_som": 7.5,
+      "voorbeelden": [
+        "Schoenen aan"
+      ]
+    },
+    {
+      "hoofdtitel": "water vullen (170)",
+      "totaal_minuten": 2.0,
+      "blokken": 1,
+      "premiere_waarde_som": 7.5,
+      "voorbeelden": [
+        "Water vullen"
+      ]
+    }
+  ],
+  "ongekoppeld_sample": [
+    {
+      "eindtijd": "09:00",
+      "beschrijving": "wakker",
+      "minuten": 0.0,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "10:19",
+      "beschrijving": "cr",
+      "minuten": 27.0,
+      "premiere_waarde": 27.4
+    },
+    {
+      "eindtijd": "10:39",
+      "beschrijving": "pagga",
+      "minuten": 20.0,
+      "premiere_waarde": 23.6
+    },
+    {
+      "eindtijd": "10:45",
+      "beschrijving": "Lul schoongemaakt",
+      "minuten": 6.0,
+      "premiere_waarde": 12.9
+    },
+    {
+      "eindtijd": "11:58",
+      "beschrijving": "dagedit",
+      "minuten": 73.0,
+      "premiere_waarde": 45.0
+    },
+    {
+      "eindtijd": "12:12",
+      "beschrijving": "Plantjes verpotten",
+      "minuten": 14.0,
+      "premiere_waarde": 19.7
+    },
+    {
+      "eindtijd": "12:16",
+      "beschrijving": "gepoept",
+      "minuten": 4.0,
+      "premiere_waarde": 10.5
+    },
+    {
+      "eindtijd": "12:21",
+      "beschrijving": "aangekleed",
+      "minuten": 5.0,
+      "premiere_waarde": 11.8
+    },
+    {
+      "eindtijd": "12:54",
+      "beschrijving": "Plantjes verpotten filmend",
+      "minuten": 17.0,
+      "premiere_waarde": 21.7
+    },
+    {
+      "eindtijd": "13:23",
+      "beschrijving": "Was  van lijn af",
+      "minuten": 11.0,
+      "premiere_waarde": 17.5
+    },
+    {
+      "eindtijd": "14:18",
+      "beschrijving": "Bankkussens weer er in gedaan",
+      "minuten": 55.0,
+      "premiere_waarde": 39.1
+    },
+    {
+      "eindtijd": "14:26",
+      "beschrijving": "stofzuig",
+      "minuten": 8.0,
+      "premiere_waarde": 14.9
+    },
+    {
+      "eindtijd": "14:29",
+      "beschrijving": "vuilniszak",
+      "minuten": 3.0,
+      "premiere_waarde": 9.1
+    },
+    {
+      "eindtijd": "14:54",
+      "beschrijving": "?",
+      "minuten": 25.0,
+      "premiere_waarde": 26.4
+    },
+    {
+      "eindtijd": "15:15",
+      "beschrijving": "Kastje opgehangen filmend",
+      "minuten": 16.0,
+      "premiere_waarde": 21.1
+    },
+    {
+      "eindtijd": "15:24",
+      "beschrijving": "opgeruimd",
+      "minuten": 9.0,
+      "premiere_waarde": 15.8
+    },
+    {
+      "eindtijd": "15:28",
+      "beschrijving": "stofzuig",
+      "minuten": 4.0,
+      "premiere_waarde": 10.5
+    },
+    {
+      "eindtijd": "15:29",
+      "beschrijving": "banaan",
+      "minuten": 1.0,
+      "premiere_waarde": 5.3
+    },
+    {
+      "eindtijd": "15:49",
+      "beschrijving": "Broodje maken filmend",
+      "minuten": 20.0,
+      "premiere_waarde": 23.6
+    },
+    {
+      "eindtijd": "15:59",
+      "beschrijving": "Broodje op",
+      "minuten": 10.0,
+      "premiere_waarde": 16.7
+    },
+    {
+      "eindtijd": "16:13",
+      "beschrijving": "?",
+      "minuten": 14.0,
+      "premiere_waarde": 19.7
+    },
+    {
+      "eindtijd": "16:20",
+      "beschrijving": "anneliesamenzijn",
+      "minuten": 7.0,
+      "premiere_waarde": 13.9
+    },
+    {
+      "eindtijd": "16:38",
+      "beschrijving": "Typen?",
+      "minuten": 18.0,
+      "premiere_waarde": 22.4
+    },
+    {
+      "eindtijd": "16:39",
+      "beschrijving": "Naar beneden en boven want telefoon vergeten",
+      "minuten": 1.0,
+      "premiere_waarde": 5.3
+    },
+    {
+      "eindtijd": "17:31",
+      "beschrijving": "Werken aan verslag",
+      "minuten": 52.0,
+      "premiere_waarde": 38.0
+    },
+    {
+      "eindtijd": "19:44",
+      "beschrijving": "koken",
+      "minuten": 90.0,
+      "premiere_waarde": 50.0
+    },
+    {
+      "eindtijd": "21:13",
+      "beschrijving": "?",
+      "minuten": 11.0,
+      "premiere_waarde": 17.5
+    },
+    {
+      "eindtijd": "21:26",
+      "beschrijving": "Annelie en isa",
+      "minuten": 6.0,
+      "premiere_waarde": 12.9
+    },
+    {
+      "eindtijd": "21:43",
+      "beschrijving": "annelie",
+      "minuten": 17.0,
+      "premiere_waarde": 21.7
+    },
+    {
+      "eindtijd": "22:03",
+      "beschrijving": "Winnen mini pool",
+      "minuten": 20.0,
+      "premiere_waarde": 23.6
+    },
+    {
+      "eindtijd": "22:10",
+      "beschrijving": "Annelie",
+      "minuten": 7.0,
+      "premiere_waarde": 13.9
+    },
+    {
+      "eindtijd": "22:24",
+      "beschrijving": "Mees en annelie",
+      "minuten": 14.0,
+      "premiere_waarde": 19.7
+    },
+    {
+      "eindtijd": "22:51",
+      "beschrijving": "Winnen mini pool",
+      "minuten": 27.0,
+      "premiere_waarde": 27.4
+    },
+    {
+      "eindtijd": "22:55",
+      "beschrijving": "Annelie mees",
+      "minuten": 4.0,
+      "premiere_waarde": 10.5
+    },
+    {
+      "eindtijd": "23:01",
+      "beschrijving": "Annelie",
+      "minuten": 6.0,
+      "premiere_waarde": 12.9
+    },
+    {
+      "eindtijd": "Activiteit",
+      "beschrijving": "Totaal Duur (min)",
+      "minuten": 0.0,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "Boodschappen",
+      "beschrijving": "57",
+      "minuten": 3.9583,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "?",
+      "beschrijving": "50",
+      "minuten": 3.4722,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "Winnen mini pool",
+      "beschrijving": "47",
+      "minuten": 3.2639,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "annelie",
+      "beschrijving": "30",
+      "minuten": 2.0833,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "stofzuig",
+      "beschrijving": "12",
+      "minuten": 0.8333,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "schrijven",
+      "beschrijving": "70",
+      "minuten": 0.0,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "annelie mees",
+      "beschrijving": "18",
+      "minuten": 0.0,
+      "premiere_waarde": null
+    }
+  ]
+}
