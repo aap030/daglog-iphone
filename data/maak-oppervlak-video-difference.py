@@ -5,7 +5,9 @@ Render 4K mozaiekvideo op basis van timestamp-blokken.
 Belangrijk:
 - Oppervlak per tegel = waarde van het *blok* (Premiere waarde -> aandeel 24u)
 - Als een blok meerdere hoofdtitels heeft, liggen die videos exact op dezelfde plek
-  en worden ze gecombineerd met blend mode "difference" (Premiere-achtig effect).
+  en worden ze gecombineerd met **Difference in RGB** (ffmpeg: format=gbrp, daarna blend).
+  Premiere rekent difference per kanaal in lineaire/RGB-achtige ruimte; difference direct
+  op yuv420p geeft verkeerde kleuren (o.a. groen bij “geen verschil”) en lijkt niet op Premiere.
 - Alle videovlakken blijven exact 16:9.
 """
 from __future__ import annotations
@@ -329,27 +331,36 @@ def render(blocks: list[Block], vids: list[Path], out_file: Path, width: int, he
         else:
             comp = scaled_labels[0]
             for j in range(1, len(scaled_labels)):
+                g0 = f"[g0_{bi}_{j}]"
+                g1 = f"[g1_{bi}_{j}]"
+                out = f"[m{bi}_{j}]"
                 if method == "premiere_like":
-                    # Difference direct met opacity op de blend-stap.
-                    out = f"[m{bi}_{j}]"
+                    # Zelfde kern als geëxporteerde Premiere-clips (difference in gbrp).
+                    filters.append(f"{comp}format=gbrp{g0}")
+                    filters.append(f"{scaled_labels[j]}format=gbrp{g1}")
                     filters.append(
-                        f"{comp}{scaled_labels[j]}blend=all_mode=difference:all_opacity={diff_opacity:.6f}{out}"
+                        f"{g0}{g1}blend=all_mode=difference:all_opacity={diff_opacity:.6f},format=yuv420p{out}"
                     )
                     comp = out
                 elif method == "difference_full_rgb":
-                    # Full difference in RGB-achtige workflow (sterker effect, geen opacity mix)
-                    d0 = f"[g0_{bi}_{j}]"
-                    d1 = f"[g1_{bi}_{j}]"
-                    out = f"[m{bi}_{j}]"
-                    filters.append(f"{comp}format=gbrp{d0}")
-                    filters.append(f"{scaled_labels[j]}format=gbrp{d1}")
-                    filters.append(f"{d0}{d1}blend=all_mode=difference:all_opacity=1,format=yuv420p{out}")
+                    # Alias: identiek aan premiere_like; naam blijft voor oude scripts.
+                    filters.append(f"{comp}format=gbrp{g0}")
+                    filters.append(f"{scaled_labels[j]}format=gbrp{g1}")
+                    filters.append(
+                        f"{g0}{g1}blend=all_mode=difference:all_opacity={diff_opacity:.6f},format=yuv420p{out}"
+                    )
                     comp = out
                 elif method == "exclusion_like":
-                    # Exclusion is lagere-contrast sibling van Difference in andere editors.
-                    out = f"[m{bi}_{j}]"
+                    filters.append(f"{comp}format=gbrp{g0}")
+                    filters.append(f"{scaled_labels[j]}format=gbrp{g1}")
                     filters.append(
-                        f"{comp}{scaled_labels[j]}blend=all_mode=exclusion:all_opacity={diff_opacity:.6f}{out}"
+                        f"{g0}{g1}blend=all_mode=exclusion:all_opacity={diff_opacity:.6f},format=yuv420p{out}"
+                    )
+                    comp = out
+                elif method == "difference_yuv":
+                    # Alleen ter vergelijking: difference op yuv420p (niet Premiere).
+                    filters.append(
+                        f"{comp}{scaled_labels[j]}blend=all_mode=difference:all_opacity={diff_opacity:.6f}{out}"
                     )
                     comp = out
                 else:
@@ -391,10 +402,15 @@ def main() -> int:
     ap.add_argument("--width", type=int, default=3840)
     ap.add_argument("--height", type=int, default=2160)
     ap.add_argument("--gap", type=int, default=8)
-    ap.add_argument("--difference-opacity", type=float, default=0.72)
+    ap.add_argument(
+        "--difference-opacity",
+        type=float,
+        default=1.0,
+        help="1.0 = volle difference (zoals jouw Premiere-export met opacity 100%%)",
+    )
     ap.add_argument(
         "--method",
-        choices=("premiere_like", "difference_full_rgb", "exclusion_like"),
+        choices=("premiere_like", "difference_full_rgb", "exclusion_like", "difference_yuv"),
         default="premiere_like",
     )
     ap.add_argument("--out-dir", default=str(OUT_DIR))
