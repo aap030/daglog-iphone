@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "opmerking": "Vul per canonical titel alleen goedgekeurde korte triggers in. Voorbeelden haal je uit trigger-kandidaten.md of je typt zelf. Daarna: python3 data/verwerk-triggers-naar-bundle.py",
+  "perCanonical": {}
+}

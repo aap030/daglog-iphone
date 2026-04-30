@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 """
-Mijnt bronnen: CSV’s (Beschrijving), tijd tabellen v1 .docx, Placeholderlijst .docx, optioneel .prproj <Name> tags.
-Koppelt handschriftachtige varianten aan de platte lijst hoofd titels (time-stamp-hoofdtitels-flattened.txt).
-Output: trigger-kandidaten.md + trigger-kandidaten-ruw.json
+Bronnen voor trigger-koppeling (standaard, voor review):
+  CSV (kolom Beschrijving), tijd tabellen v1 .docx, korte regels Placeholderlijst .docx.
+
+  Premiere .prproj: alleen de <Name>-tekst — vaak `*.mp4`-exportnamen die jij in tijdsregistratie
+  niet plakt. Standaard wél inlezen voor logging, maar niet meenemen in de review-kandidaten
+  (zet env KANDIDAAT_BRON_PREMIERE=1 om dat oude gedrag terug te zetten).
+
+  Clip-achtige regels (één bestandsnaam, evt. 10:30 … .mp4) worden uit de tekst-bron ook weggefilterd.
+
+Koppelt varianten (ruw) aan platte lijst time-stamp-hoofdtitels-flattened.txt.
+Output: trigger-kandidaten.md, trigger-kandidaten-review.csv
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 import re
@@ -20,6 +29,8 @@ from collections import defaultdict
 # --- paden: project data + SD (override met env) ---
 # Volumenaam exact: `ls /Volumes/` (meestal sdKAARTJ met kleine letters sd)
 SD_ROOT = os.environ.get("SD_ROOT", "/Volumes/sdKAARTJ/tijdvideografiek project")
+# Zelfde map op SD als build-hoofdtitels-overzicht.py; override met env SD_EXPORT_DIR
+SD_EXPORT_FOLDER_NAME = "gegenereerde-hoofdtitels"
 DATA_DIR = Path(__file__).resolve().parent
 TITLES_FILE = DATA_DIR / "time-stamp-hoofdtitels-flattened.txt"
 CSV_GLOB = "tijd tabbellen v2 excel cvc"  # spelfout mapnaam
@@ -31,6 +42,30 @@ PR_PROJ = (
     / "het premier bestand"
     / "tijd kopie.prproj"
 )
+
+# "true" / "1" / "ja" → neem .prproj-namen mee in dezelfde koppel-loop als handgeschreven bronnen (niet de default)
+KANDIDAAT_PREMIERE_ON = str(os.environ.get("KANDIDAAT_BRON_PREMIERE", "")).lower() in (
+    "1",
+    "true",
+    "ja",
+    "yes",
+    "j",
+)
+
+
+def resolve_sd_export_dir() -> Path | None:
+    over = os.environ.get("SD_EXPORT_DIR", "").strip()
+    if over:
+        return Path(over)
+    pro = Path(SD_ROOT).resolve()
+    if not pro.is_dir():
+        return None
+    vol = pro.parent
+    if not vol.is_dir():
+        return None
+    if pro.name == "tijdvideografiek project":
+        return vol / SD_EXPORT_FOLDER_NAME
+    return pro / SD_EXPORT_FOLDER_NAME
 
 
 @dataclass
@@ -144,6 +179,29 @@ def prproj_namen(p: Path) -> list[str]:
     return sorted(nms)
 
 
+def is_export_stijl_clipnaam(s: str) -> bool:
+    """
+    Export-/clipnamen (vaak in Premiere) die in tijdsloven zo niet getypt worden:
+    `6anneliesamenzijn.mp4`, `10:30 iets.mov` — wel uitfilteren voor kandidaten.
+    Lange vrije zin met toevallig `.mp4` op het eind laten we door (geen korte één-weg-string).
+    """
+    t = (s or "").strip()
+    if not t or len(t) > 800:
+        return False
+    if not re.search(r"\.(mp4|m4v|mov|mpe?g|webm)\s*$", t, re.I):
+        return False
+    # Tijd + bestand, typisch binaire tijdlijn-clip
+    if re.match(r"^\d{1,2}:\d{2}[\s:.\-]", t):
+        return True
+    nsp = t.count(" ")
+    if nsp == 0:
+        return True
+    # 1 of 2 "woorden" totaal → nog export-achtig
+    if nsp <= 2 and len(t) < 120:
+        return True
+    return False
+
+
 def _ratio(a: str, b: str) -> float:
     if not a or not b:
         return 0.0
@@ -217,19 +275,18 @@ def substrings_titels_in_omsch(
 
 
 def main() -> int:
+    print(
+        "Start: trigger-kandidaten (CSV, Word, ~50MB Premiere .prproj — even geduld)…",
+        flush=True,
+    )
     if not Path(SD_ROOT).is_dir():
-        print(
-            f"Let op: SD-bron ontbreekt of pad klopt niet: {SD_ROOT!s}",
-            file=sys.stderr,
+        wrn = (
+            f"Let op: SD-bron ontbreekt of pad klopt niet: {SD_ROOT!s}\n"
+            f"  → Zet SD in en check: ls /Volumes/  (vaak /Volumes/sdKAARTJ/...)\n"
+            f"  → Script gaat verder; output is dunner zonder die mappen."
         )
-        print(
-            "  → Controleer: SD inlezen, daarna: ls /Volumes/  (volumenaam exact).",
-            file=sys.stderr,
-        )
-        print(
-            "  → Script gaat verder zonder die mappen; output is dan dunner.",
-            file=sys.stderr,
-        )
+        print(wrn, flush=True)
+        print(wrn, file=sys.stderr, flush=True)
     titels = laad_titels(TITLES_FILE)
     if not titels:
         print("Geen", TITLES_FILE, file=sys.stderr)
@@ -243,14 +300,20 @@ def main() -> int:
 
     alle: list[str] = []
     bron: list[BronRegel] = []
+
+    def _add_tekstbron(regel: str) -> None:
+        if is_export_stijl_clipnaam(regel):
+            return
+        alle.append(regel)
+
     for csvp in verzamel_csvs():
         for br in parse_csv_beschrijvingen(csvp):
             bron.append(br)
-            alle.append(br.regel)
+            _add_tekstbron(br.regel)
     t1 = docx_to_text(DOC_V1)
     for s in verzamel_v1_zinnen(t1):
         bron.append(BronRegel("v1", "", s))
-        alle.append(s)
+        _add_tekstbron(s)
     t2 = docx_to_text(PLACEHOLDER)
     for line in t2.splitlines():
         s = line.strip()
@@ -260,12 +323,27 @@ def main() -> int:
         if m and 3 <= len(s) < 500:
             if m.group(2).strip():
                 bron.append(BronRegel("placeholder", "", s))
-                alle.append(s)
+                _add_tekstbron(s)
+    print("  → Premiere .prproj inlezen (groot bestand)…", flush=True)
     pnames = prproj_namen(PR_PROJ)
-    for t in pnames:
-        if re.search(r"\.(mp4|mov|m4v)$", t, re.I):
-            bron.append(BronRegel("premiere_name", "template voorbeeld", t))
-        alle.append(t)
+    n_mxp = sum(1 for t in pnames if re.search(r"\.(mp4|mov|m4v|mpe?g|webm)$", t, re.I))
+    if KANDIDAAT_PREMIERE_ON:
+        for t in pnames:
+            if re.search(r"\.(mp4|mov|m4v|m4a|mpe?g|webm)$", t, re.I):
+                bron.append(BronRegel("premiere_name", "prproj <Name>", t))
+            if not is_export_stijl_clipnaam(t):
+                alle.append(t)
+        print(
+            f"  → {len(pnames)} <Name> uit .prproj (KANDIDAAT_BRON_PREMIERE=1: meegekoppeld, export-achtige weggefilterd). "
+            f"O.a. {n_mxp} met video-extensie.",
+            flush=True,
+        )
+    else:
+        print(
+            f"  → {len(pnames)} <Name> uit .prproject — geen kandidaten daaruit (jouw voorkeur: typen = Word/Excel). "
+            f"Optioneel: KANDIDAAT_BRON_PREMIERE=1. {n_mxp}× had clip-extensie.",
+            flush=True,
+        )
 
     uniek: dict[str, int] = {}
     for s in alle:
@@ -286,6 +364,8 @@ def main() -> int:
     for s in sorted(uniek.keys(), key=str.lower):
         weergave = eerst_zo.get(s, s)[:2000]
         count = uniek[s]
+        if is_export_stijl_clipnaam(weergave):
+            continue
         hits = beste_titels(s, titels, tcores, 0.42)
         if not hits:
             onzeker.append({"voorbeeld": weergave[:500], "voorkomt": count})
@@ -305,18 +385,42 @@ def main() -> int:
 
     today = date.today().isoformat()
     md: list[str] = []
+    export_dir = resolve_sd_export_dir()
+    ex_line = f"`{export_dir}/`" if export_dir else "*(geen SD-map; zet SD in of `SD_EXPORT_DIR`)*"
+
     md.append(f"# Trigger-kandidaten per hoofd titel ({today})")
     md.append("")
-    md.append("**Bron:** CSV (kolom *Beschrijving*), `tijd tabellen v1 kopie.docx`, korte regels in `Placeholderlijst kopie.docx`, en clip-/bin-namen in `voorbeelden/het premier bestand/tijd kopie.prproj`.")
-    md.append("")
     md.append(
-        f"**Matching (ruw):** niet hoofdlettergevoelig; gedeeltelijke overeenkomst, woord-dekking, `difflib`-verhouding. "
-        f"Dit is een **hulplijst om handmatig** te keuren, niet gegarandeerde triggers."
+        f"**Dubbele export:** lokaal `data/` en op de SD-kaart: map **{SD_EXPORT_FOLDER_NAME}** op de hoofdmap van de kaart: {ex_line}"
     )
     md.append("")
-    md.append("**Hoe jij kiest (volgende stap):** loop per `###` (hoofd titel) door de streepjes. Goed = later als trigger opnemen; weg = laten. Dubbele zinnen onder verschillende titels hoort handmatig te worden opgeschoond (ruis, samenstellingen, typfouten).")
+    md.append(
+        "**Voor bewerken in Excel/Numbers:** zie `trigger-kandidaten-review.csv` (puntkomma) — kolom `ok` = `j` als die trigger in de app mag. Daarna: kopieer goede regels naar `triggers-goedgekeurd.json` of vul die JSON direct, run `python3 data/verwerk-triggers-naar-bundle.py` en ververs de webapp (map + `triggers-bundle.js`)."
+    )
     md.append("")
-    md.append("**Premiere:** in dit voorbeeldproject zitten vooral *bestands*namen (`1.mp4`, `scrollen.mp4`); fysiek **schalen/over elkaar in nests** in de tijdlijn is niet automatisch in deze run uitgelezen—dat vraagt per dag een aparte projectexport of scripter met sequence-structuur.")
+    _mp1 = f"`tijd kopie.prproj` wordt gescand (`{len(pnames)}` <Name>); "
+    if not KANDIDAAT_PREMIERE_ON:
+        _mp1 += "standaard **niet** gebruikt om triggers op te stellen. Zet `KANDIDAAT_BRON_PREMIERE=1` om clip/binnennamen tóch te matchen. "
+    else:
+        _mp1 += "nu **wel** in de koppel-loop (`KANDIDAAT_BRON_PREMIERE=1`); kort export-achtig behouden weggefilterd. "
+    md.append(
+        "**Bron (review):** CSV (*Beschrijving*), `tijd tabellen v1 kopie.docx`, korte regels in `Placeholderlijst kopie.docx`. " + _mp1
+    )
+    md.append("")
+    md.append(
+        "**Korte notities, alleen namen, zonder “kletsen”:** kunnen ruis geven: “Annelie” wijst niet vanzelf op één hoofd titel. Opeenstaande bezigheden in één tijdsblok met enkel **spaties** ertussen: dit script knipt dat **niet** in losse stukken; daarvoor is handwerk of duidelijkere leestekens in je bron straks beter."
+    )
+    md.append("")
+    md.append(
+        f"**Matching (ruw):** niet hoofdlettergevoelig; gedeeltelijke overeenkomst, woord-dekking, `difflib`‑verhouding. "
+        f"**Hulplijst,** geen gegarandeerde logica. Keuren met `data/review-triggers-tui.py`."
+    )
+    md.append("")
+    md.append("**Hoe jij kiest:** per `###` streepje voor streepje. Dubbele/verkeerde koppelingen: handmatig schoonmaken.")
+    md.append("")
+    md.append(
+        "**Exportnamen (`.mp4` op één token, of `10:30 … .mov` enz.):** niet als typ‑trigger bedoeld; we filteren zulke reeksen uit de bronnen waar mogelijk; Premiere-clipnamen idem, tenzij je `KANDIDAAT_BRON_PREMIERE=1` zet."
+    )
     md.append("")
     md.append("---")
     md.append("")
@@ -361,7 +465,9 @@ def main() -> int:
         md.append(f"… *en {len(onzeker) - 40} meer*")
 
     out_md = DATA_DIR / "trigger-kandidaten.md"
-    out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
+    out_json = DATA_DIR / "trigger-kandidaten-meta.json"
+    md_text = "\n".join(md) + "\n"
+    out_md.write_text(md_text, encoding="utf-8")
 
     dump = {
         "datum": today,
@@ -369,11 +475,31 @@ def main() -> int:
         "onbekende_tekstfragmenten_totaal": len(onzeker),
         "samengesteld_sample": gecombineerd[:100],
     }
-    (DATA_DIR / "trigger-kandidaten-meta.json").write_text(
-        json.dumps(dump, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    json_text = json.dumps(dump, ensure_ascii=False, indent=2)
+    out_json.write_text(json_text + "\n", encoding="utf-8")
 
-    print("Geschreven:", out_md, DATA_DIR / "trigger-kandidaten-meta.json", sep="\n  ")
+    review_csv = DATA_DIR / "trigger-kandidaten-review.csv"
+    with review_csv.open("w", encoding="utf-8", newline="") as rf:
+        w = csv.writer(rf, delimiter=";")
+        w.writerow(["hoofd_titel", "kandidaat", "ok"])
+        for t in titels:
+            for c in sorted(by_t.get(t) or set(), key=str.lower):
+                w.writerow([t, c, ""])
+
+    if export_dir:
+        try:
+            export_dir.mkdir(parents=True, exist_ok=True)
+            (export_dir / "trigger-kandidaten.md").write_text(md_text, encoding="utf-8")
+            (export_dir / "trigger-kandidaten-meta.json").write_text(json_text + "\n", encoding="utf-8")
+            (export_dir / "trigger-kandidaten-review.csv").write_text(
+                review_csv.read_text(encoding="utf-8"), encoding="utf-8"
+            )
+        except OSError as e:
+            print("Waarschuwing: kopiëren trigger-bestanden naar SD", export_dir, "—", e, file=sys.stderr, flush=True)
+
+    print("Klaar. Geschreven (project):", out_md, out_json, review_csv, sep="\n  ", flush=True)
+    if export_dir:
+        print("  (SD)  :", export_dir, "(o.a. trigger-kandidaten* + review.csv)", flush=True)
     return 0
 
 

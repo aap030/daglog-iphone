@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "items": {
+    "wakker": {
+      "beschrijving": "wakker",
+      "status": "skip",
+      "mappings": []
+    },
+    "ontbijt maken liftmoment annelie": {
+      "beschrijving": "Ontbijt maken liftmoment annelie",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Ontbijt maken",
+          "hoofdtitel": "eten algemeen (39)"
+        },
+        {
+          "segment": "liftmoment annelie",
+          "hoofdtitel": "zoenen (172)"
+        }
+      ]
+    },
+    "pagga": {
+      "beschrijving": "pagga",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "pagga",
+          "hoofdtitel": "masturberen"
+        }
+      ]
+    },
+    "lul schoon": {
+      "beschrijving": "Lul schoon",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Lul schoon",
+          "hoofdtitel": "lul schoonmaken (24)"
+        }
+      ]
+    },
+    "cr": {
+      "beschrijving": "cr",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "cr",
+          "hoofdtitel": "clash royale."
+        }
+      ]
+    },
+    "banaan": {
+      "beschrijving": "banaan",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "banaan",
+          "hoofdtitel": "banaan chappen (229)"
+        }
+      ]
+    },
+    "isa": {
+      "beschrijving": "Isa",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Isa",
+          "hoofdtitel": "kletsten isa"
+        }
+      ]
+    },
+    "?": {
+      "beschrijving": "?",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "?",
+          "hoofdtitel": "witvlak"
+        }
+      ]
+    },
+    "plas mees": {
+      "beschrijving": "Plas mees",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "plas",
+          "hoofdtitel": "plassen (166)"
+        },
+        {
+          "segment": "mees",
+          "hoofdtitel": "kletsen mees"
+        }
+      ]
+    },
+    "dag edit": {
+      "beschrijving": "Dag edit",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "dag edit",
+          "hoofdtitel": "dag totaal Edit (132)"
+        }
+      ]
+    },
+    "placeholders": {
+      "beschrijving": "placeholders",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "placehodlers",
+          "hoofdtitel": "placeholders maken (255)"
+        }
+      ]
+    },
+    "lopen": {
+      "beschrijving": "lopen",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "lopen",
+          "hoofdtitel": "lopen5"
+        }
+      ]
+    },
+    "isa koken": {
+      "beschrijving": "Isa koken",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Isa",
+          "hoofdtitel": "kletsten isa"
+        },
+        {
+          "segment": "koken",
+          "hoofdtitel": "7koken"
+        }
+      ]
+    },
+    "isa mees": {
+      "beschrijving": "Isa mees",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Isa mees",
+          "hoofdtitel": "kletsten isamees"
+        }
+      ]
+    },
+    "annelie mees isa": {
+      "beschrijving": "Annelie mees isa",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Annelie mees isa",
+          "hoofdtitel": "kletsen annelie meesmiemoes isa (257)"
+        }
+      ]
+    },
+    "annelie mees": {
+      "beschrijving": "Annelie mees",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Annelie mees",
+          "hoofdtitel": "kletsen miesmoes annelie"
+        }
+      ]
+    },
+    "tanden poetsen plas": {
+      "beschrijving": "Tanden poetsen plas",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Tanden poetsen",
+          "hoofdtitel": "tandenpoetsen"
+        },
+        {
+          "segment": "plas",
+          "hoofdtitel": "plassen (166)"
+        }
+      ]
+    },
+    "filmpje kijken delerium dacht ik met annelie tot annelie het te eng vond": {
+      "beschrijving": "Filmpje kijken delerium dacht ik met annelie tot annelie het te eng vond",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Tip: kopieFilmpje kijken delerium",
+          "hoofdtitel": "delerium kijken film (258)"
+        },
+        {
+          "segment": "annelie",
+          "hoofdtitel": "6anneliesamenzijn"
+        }
+      ]
+    },
+    "cr poepen": {
+      "beschrijving": "Cr poepen",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "cr",
+          "hoofdtitel": "clash royale."
+        },
+        {
+          "segment": "poepen",
+          "hoofdtitel": "poepen2"
+        }
+      ]
+    },
+    "narnia luisteren": {
+      "beschrijving": "Narnia luisteren",
+      "status": "mapped",
+      "mappings": [
+        {
+          "segment": "Narnia luisteren",
+          "hoofdtitel": "luisterboek luisteren (260)"
+        }
+      ]
+    }
+  }
+}

@@ -43,7 +43,14 @@
         maxlength="2000"
       />
       <datalist id="known-list"></datalist>
+      <div id="predictChips" class="predict-chips" hidden></div>
       <ul id="suggest" class="suggest" hidden></ul>
+    </div>
+    <p class="hint predict-hint" id="predictHint" hidden>3 snelle suggesties (meest gebruikt bij wat je typt) — tik om te kiezen.</p>
+    <div class="activity-extras">
+      <button type="button" class="btn secondary" id="btnNewPlaceholderTitle" title="Huidige tekst wordt N. omschrijving met volgende vrije placeholder (≥261)">
+        Nieuwe hoofd titel (volgende placeholder)
+      </button>
     </div>
     <label class="row-label" for="timeend">Eindtijd (standaard: nu)</label>
     <div class="row time-row">
@@ -104,6 +111,7 @@
     <button type="button" class="btn danger" id="btnClearDay">Verwijder regels van deze dag</button>
   </section>
 
+  <script src="triggers-bundle.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

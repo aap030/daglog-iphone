@@ -9,6 +9,7 @@ zip -9 -X "$OUT" \
   daglog-standalone.html \
   style.css \
   app.js \
+  triggers-bundle.js \
   manifest.json \
   app-icon-180.png \
   docs/IOS12-SAFARI.md \
@@ -16,6 +17,7 @@ zip -9 -X "$OUT" \
   docs/STAP-VOOR-STAP.md \
   docs/WORKFLOW-SERVER-EN-BACK-UP.md \
   docs/OPENEN-ELKE-PLEK.md \
-  docs/APP-OP-IPHONE-BESTANDEN.md
+  docs/APP-OP-IPHONE-BESTANDEN.md \
+  docs/TESTEN-BUITEN-HUIS.md
 echo "Aangemaakt: $(pwd)/$OUT"
 ls -la "$OUT"

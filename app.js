@@ -2,7 +2,9 @@
   "use strict";
 
   var STORAGE_KNOWN = "daglog_iphone_activities_v1";
+  var STORAGE_USE = "daglog_iphone_use_count_v1";
   var STORAGE_PREFIX = "daglog_iphone_day_v1_";
+  var PLACEHOLDER_FLOOR = 261;
 
   var dayEl = document.getElementById("day");
   var activityEl = document.getElementById("activity");
@@ -24,6 +26,9 @@
   var msgEl = document.getElementById("msg");
   var importPlaceholder = document.getElementById("importPlaceholder");
   var btnImportPlaceholders = document.getElementById("btnImportPlaceholders");
+  var predictChipsEl = document.getElementById("predictChips");
+  var predictHintEl = document.getElementById("predictHint");
+  var btnNewPlaceholderTitle = document.getElementById("btnNewPlaceholderTitle");
 
   /**
    * Lijst in de stijl "8. Seks  9. Bus" (meestal 2+ spaties tussen items) → strings "8. Seks" voor autocomplete.
@@ -147,6 +152,189 @@
     localStorage.setItem(STORAGE_KNOWN, JSON.stringify(u));
   }
 
+  /** Uit triggers-bundle.js: optionele korte treffers (alleen goedgekeurd) voor suggesties. */
+  function extraSuggestPool() {
+    if (typeof window.DAGLOG_TRIGGER_SUGGEST_EXTRA === "undefined" || !window.DAGLOG_TRIGGER_SUGGEST_EXTRA) {
+      return [];
+    }
+    var a = window.DAGLOG_TRIGGER_SUGGEST_EXTRA;
+    return Array.isArray(a) ? a : [];
+  }
+
+  function allForSuggest() {
+    return uniqueSortedStrings(readKnown().concat(extraSuggestPool()), 2000);
+  }
+
+  /** Eenmalige alias-lookup (niet op halve woorden) — bij opslaan: canonieke titel. */
+  function resolveCanonicalActivity(s) {
+    if (!s) return s;
+    var lo = s.toLowerCase().trim();
+    var m = (typeof window.DAGLOG_TRIGGER_ALIASES !== "undefined" && window.DAGLOG_TRIGGER_ALIASES) || null;
+    if (m && m[lo]) {
+      return m[lo];
+    }
+    return s;
+  }
+
+  function readUseMap() {
+    try {
+      var raw = localStorage.getItem(STORAGE_USE);
+      if (!raw) return {};
+      var a = JSON.parse(raw);
+      return a && typeof a === "object" && a !== null ? a : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeUseMap(o) {
+    try {
+      localStorage.setItem(STORAGE_USE, JSON.stringify(o));
+    } catch (e) { /* weg */ }
+  }
+
+  function bumpUseCount(savedLine) {
+    if (!savedLine) return;
+    var key = String(resolveCanonicalActivity(String(savedLine))).toLowerCase().trim();
+    if (!key) return;
+    var o = readUseMap();
+    o[key] = (o[key] || 0) + 1;
+    if (o[key] > 1000000) {
+      o[key] = 1000000;
+    }
+    writeUseMap(o);
+  }
+
+  function maxPlaceholderNInStrings(arr) {
+    var maxN = 0;
+    for (var i = 0; i < arr.length; i++) {
+      var s = String(arr[i]);
+      var m = s.match(/^(\d{1,4})\s*\.\s/);
+      if (m) {
+        var n = parseInt(m[1], 10);
+        if (!isNaN(n) && n > maxN) {
+          maxN = n;
+        }
+      }
+    }
+    return maxN;
+  }
+
+  function nextNewPlaceholderNumber() {
+    var m = maxPlaceholderNInStrings(readKnown());
+    if (m < PLACEHOLDER_FLOOR) {
+      return PLACEHOLDER_FLOOR;
+    }
+    return m + 1;
+  }
+
+  function getTop3Predictions(q) {
+    var qq = (q && q.trim().toLowerCase()) || "";
+    if (!qq) {
+      return [];
+    }
+    var all = allForSuggest();
+    var use = readUseMap();
+    var prefix = [];
+    var other = [];
+    for (var i = 0; i < all.length; i++) {
+      var a = all[i];
+      var lo = a.toLowerCase();
+      if (lo.indexOf(qq) === 0) {
+        prefix.push(a);
+      } else if (qq.length >= 2 && lo.indexOf(qq) !== -1) {
+        other.push(a);
+      }
+    }
+    function sc(arr) {
+      arr.sort(function (x, y) {
+        var cx = use[x.toLowerCase()] || 0;
+        var cy = use[y.toLowerCase()] || 0;
+        if (cy !== cx) {
+          return cy - cx;
+        }
+        return x.length - y.length;
+      });
+    }
+    sc(prefix);
+    var out = prefix.slice(0, 3);
+    if (out.length < 3) {
+      sc(other);
+      for (var j = 0; j < other.length && out.length < 3; j++) {
+        if (out.indexOf(other[j]) === -1) {
+          out.push(other[j]);
+        }
+      }
+    }
+    return out.slice(0, 3);
+  }
+
+  function renderPredictChips() {
+    if (!predictChipsEl) {
+      return;
+    }
+    var q = (activityEl.value && activityEl.value.trim()) || "";
+    var top = getTop3Predictions(q);
+    predictChipsEl.innerHTML = "";
+    if (top.length === 0) {
+      predictChipsEl.hidden = true;
+      if (predictHintEl) {
+        predictHintEl.hidden = true;
+      }
+      return;
+    }
+    predictChipsEl.hidden = false;
+    if (predictHintEl) {
+      predictHintEl.hidden = false;
+    }
+    for (var k = 0; k < top.length; k++) {
+      (function (label) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "predict-chip";
+        b.setAttribute("aria-label", "Kies " + label);
+        b.textContent = label.length > 45 ? label.substring(0, 43) + "…" : label;
+        b.addEventListener("mousedown", function (ev) {
+          ev.preventDefault();
+          activityEl.value = label;
+          showSuggestions();
+          renderPredictChips();
+          if (timeendEl) {
+            timeendEl.focus();
+          }
+        });
+        predictChipsEl.appendChild(b);
+      })(top[k]);
+    }
+  }
+
+  function onNewPlaceholderTitle() {
+    var d = (activityEl.value && activityEl.value.trim()) || "";
+    if (!d) {
+      showMsg("Vul eerst de beschrijving in het bezigheidsveld in.");
+      activityEl.focus();
+      return;
+    }
+    if (d.match(/^\d{1,4}\s*\.\s+/)) {
+      showMsg("Zonder nummer: de app geeft de volgende vrije placeholder (≥" + PLACEHOLDER_FLOOR + ").");
+      return;
+    }
+    var n = nextNewPlaceholderNumber();
+    var newTitle = n + ". " + d;
+    var k = readKnown();
+    var klow = newTitle.toLowerCase();
+    for (var i2 = 0; i2 < k.length; i2++) {
+      if (k[i2].toLowerCase() === klow) {
+        showMsg("Die titel zit al in de lijst.");
+        return;
+      }
+    }
+    k.push(newTitle);
+    writeKnown(k);
+    renderAll();
+    showMsg("Hoofd titel in lijst: " + newTitle);
+  }
+
   function uniqueSortedStrings(arr, max) {
     var seen = {};
     var out = [];
@@ -185,7 +373,7 @@
   }
 
   function refreshDatalist() {
-    var known = readKnown();
+    var known = allForSuggest();
     knownList.innerHTML = "";
     for (var i = 0; i < known.length; i++) {
       var o = document.createElement("option");
@@ -280,6 +468,7 @@
       activityEl.focus();
       return;
     }
+    raw = resolveCanonicalActivity(raw);
 
     var tVal = (timeendEl && timeendEl.value) || "";
     var tDisplay;
@@ -301,6 +490,7 @@
       k.push(raw);
       writeKnown(k);
     }
+    bumpUseCount(raw);
 
     activityEl.value = "";
     setNowTime();
@@ -314,11 +504,12 @@
 
   function onActivityInput() {
     showSuggestions();
+    renderPredictChips();
   }
 
   function showSuggestions() {
     var q = (activityEl.value && activityEl.value.trim().toLowerCase()) || "";
-    var known = readKnown();
+    var known = allForSuggest();
     suggestEl.innerHTML = "";
     if (!q) {
       suggestEl.hidden = true;
@@ -361,6 +552,18 @@
     setTimeout(function () {
       suggestEl.hidden = true;
     }, 200);
+    setTimeout(function () {
+      if (document.activeElement === activityEl) {
+        return;
+      }
+      if (predictChipsEl) {
+        predictChipsEl.hidden = true;
+        predictChipsEl.innerHTML = "";
+      }
+      if (predictHintEl) {
+        predictHintEl.hidden = true;
+      }
+    }, 300);
   }
 
   function tryCopy() {
@@ -481,6 +684,7 @@
     renderKnownPreview();
     renderLines();
     updateExport();
+    renderPredictChips();
   }
 
   if (dayEl) {
@@ -515,6 +719,9 @@
   }
   if (btnImportPlaceholders) {
     btnImportPlaceholders.addEventListener("click", importPlaceholdersFromTextarea);
+  }
+  if (btnNewPlaceholderTitle) {
+    btnNewPlaceholderTitle.addEventListener("click", onNewPlaceholderTitle);
   }
   btnSelect.addEventListener("click", onSelectAll);
   btnClearDay.addEventListener("click", onClearDay);

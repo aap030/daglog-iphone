@@ -114,7 +114,57 @@ body {
 
 .autowrap {
   position: relative;
+  margin-bottom: 0.35rem;
+}
+
+.predict-hint {
+  margin: 0.4rem 0 0.5rem 0;
+  font-size: 0.8rem;
+}
+
+.predict-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  margin-bottom: 0.2rem;
+}
+
+.predict-chips[hidden] {
+  display: none !important;
+}
+
+.predict-chip {
+  flex: 1 1 28%;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  text-align: center;
+  color: #e8e8e8;
+  background: #1c2436;
+  border: 1px solid #3d5a8a;
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.predict-chip:active {
+  background: #2a3a5a;
+}
+
+.activity-extras {
   margin-bottom: 0.6rem;
+}
+
+.activity-extras .btn {
+  width: 100%;
+  font-size: 0.92rem;
+  padding: 0.45rem 0.75rem;
+  min-height: 44px;
 }
 
 .suggest {

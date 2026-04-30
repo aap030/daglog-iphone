@@ -1,178 +1,8 @@
 {
   "datum": "2026-04-25",
-  "titels_totaal": 374,
-  "onbekende_tekstfragmenten_totaal": 433,
+  "titels_totaal": 367,
+  "onbekende_tekstfragmenten_totaal": 453,
   "samengesteld_sample": [
-    {
-      "voorbeeld": "\"12:35\\tNaald vervangen hout op school en autorit heen\",",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "100. naald vervangen",
-        "19. autorit"
-      ]
-    },
-    {
-      "voorbeeld": "(\"11:26\", \"Nu lenzen in en opstaan\"),",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "lenzen in",
-        "80. opstaan"
-      ]
-    },
-    {
-      "voorbeeld": "(\"13:24\", \"Autorit lezen\"),",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "19. autorit",
-        "lezen"
-      ]
-    },
-    {
-      "voorbeeld": "142 kletsten algemeen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "142. kletsten algemeen",
-        "188. kletsten algemeen"
-      ]
-    },
-    {
-      "voorbeeld": "149 overgeslagen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "149. overgeslagen",
-        "88. overgeslagen"
-      ]
-    },
-    {
-      "voorbeeld": "188 kletsten algemeen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "142. kletsten algemeen",
-        "188. kletsten algemeen"
-      ]
-    },
-    {
-      "voorbeeld": "219 nagels knippen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "219. nagels knippen",
-        "nagels knippen"
-      ]
-    },
-    {
-      "voorbeeld": "54 koffie drinken",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "54. koffie drinken",
-        "koffie drinken"
-      ]
-    },
-    {
-      "voorbeeld": "81 kletsen papa en Mama",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "81. kletsen papa en Mama",
-        "kletsen papa en mama"
-      ]
-    },
-    {
-      "voorbeeld": "88 overgeslagen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "149. overgeslagen",
-        "88. overgeslagen"
-      ]
-    },
-    {
-      "voorbeeld": "Aangekomen bij bushalte dus lopen maar ook opstaan dus aankleden tanden poetsen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "10. Aankleden",
-        "aankleden",
-        "80. opstaan"
-      ]
-    },
-    {
-      "voorbeeld": "Aankleden met filmen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "10. Aankleden",
-        "aankleden"
-      ]
-    },
-    {
-      "voorbeeld": "aankleden.mp4",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "10. Aankleden",
-        "aankleden"
-      ]
-    },
-    {
-      "voorbeeld": "Annelie reis fietsen en trein en melle tegenkomen en boekhouding doen in trein",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "37. boekhouding",
-        "trein"
-      ]
-    },
-    {
-      "voorbeeld": "Autorit lezen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "19. autorit",
-        "lezen"
-      ]
-    },
-    {
-      "voorbeeld": "Autorit muziek luisteren papa mama",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "26. muziek luisteren",
-        "19. autorit"
-      ]
-    },
-    {
-      "voorbeeld": "Banaanpil plassen kletsen annelie",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "35. banaanpil",
-        "166. plassen",
-        "61. plassen"
-      ]
-    },
-    {
-      "voorbeeld": "Cr en plassen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "166. plassen",
-        "61. plassen"
-      ]
-    },
-    {
-      "voorbeeld": "Dag edit isa koffie drinken",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "54. koffie drinken",
-        "koffie drinken"
-      ]
-    },
-    {
-      "voorbeeld": "Dag edit koffie drinken",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "54. koffie drinken",
-        "koffie drinken"
-      ]
-    },
-    {
-      "voorbeeld": "Donky kong en 3 broodje chocopasta",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "broodje chocopasta",
-        "112. Donky kong"
-      ]
-    },
     {
       "voorbeeld": "Gedouched en plaat schoongemaakt",
       "aantal_herhalingen": 1,
@@ -185,57 +15,8 @@
       "voorbeeld": "Inpakken en aankleden",
       "aantal_herhalingen": 1,
       "mogelijk_titels": [
-        "10. Aankleden",
         "aankleden",
         "inpakken"
-      ]
-    },
-    {
-      "voorbeeld": "Inpakken schoenen aan",
-      "aantal_herhalingen": 5,
-      "mogelijk_titels": [
-        "76. schoenen aan",
-        "inpakken"
-      ]
-    },
-    {
-      "voorbeeld": "Isa koffie drinken",
-      "aantal_herhalingen": 3,
-      "mogelijk_titels": [
-        "54. koffie drinken",
-        "koffie drinken"
-      ]
-    },
-    {
-      "voorbeeld": "Isa mees koffie drinken",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "54. koffie drinken",
-        "koffie drinken"
-      ]
-    },
-    {
-      "voorbeeld": "Kamer opruimen dansen druiven chappen",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "113. Kamer opruimen",
-        "67. Appen"
-      ]
-    },
-    {
-      "voorbeeld": "Kletsen mees eten opwarmen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "73. eten opwarmen",
-        "kletsen mees"
-      ]
-    },
-    {
-      "voorbeeld": "kletsen papa en mama.mp4",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "81. kletsen papa en Mama",
-        "kletsen papa en mama"
       ]
     },
     {
@@ -243,69 +24,15 @@
       "aantal_herhalingen": 2,
       "mogelijk_titels": [
         "kletsen papa mama",
-        "76. schoenen aan",
-        "inpakken",
-        "166. plassen",
-        "61. plassen"
+        "inpakken"
       ]
     },
     {
       "voorbeeld": "Knuffelen sokken en aankleden",
       "aantal_herhalingen": 2,
       "mogelijk_titels": [
-        "10. Aankleden",
-        "118. knuffelen",
         "aankleden",
         "sokken"
-      ]
-    },
-    {
-      "voorbeeld": "Koffie drinken",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "54. koffie drinken",
-        "koffie drinken"
-      ]
-    },
-    {
-      "voorbeeld": "Koffie drinken isa",
-      "aantal_herhalingen": 4,
-      "mogelijk_titels": [
-        "54. koffie drinken",
-        "koffie drinken"
-      ]
-    },
-    {
-      "voorbeeld": "koffie drinken.mp4",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "54. koffie drinken",
-        "koffie drinken"
-      ]
-    },
-    {
-      "voorbeeld": "Koffie gezet nu koffie drinken",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "54. koffie drinken",
-        "koffie drinken"
-      ]
-    },
-    {
-      "voorbeeld": "Koffie zetten en drinken met annelie",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "koffie zetten",
-        "16. drinken"
-      ]
-    },
-    {
-      "voorbeeld": "Langs piemelmees poepen fietsen dansen drinken druppels kletsen yannick melle isa elena en meer mensen waarvan ik de naa niet meer weet",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "204. kletsen Yannick Melle ISA",
-        "17. druppels",
-        "16. drinken"
       ]
     },
     {
@@ -317,169 +44,6 @@
       ]
     },
     {
-      "voorbeeld": "Lopen wachten annelie",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "199. wachten",
-        "92. wachten"
-      ]
-    },
-    {
-      "voorbeeld": "Muziek luisteren in de trein",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "26. muziek luisteren",
-        "trein"
-      ]
-    },
-    {
-      "voorbeeld": "Naald vervangen hout op school en autorit heen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "100. naald vervangen",
-        "19. autorit"
-      ]
-    },
-    {
-      "voorbeeld": "Nagels knippen filmend",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "219. nagels knippen",
-        "nagels knippen"
-      ]
-    },
-    {
-      "voorbeeld": "Nu lenzen in en opstaan",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "lenzen in",
-        "80. opstaan"
-      ]
-    },
-    {
-      "voorbeeld": "Ochtendseks aankleden yannick zijn ongeduld sussen mijn vader bellen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "10. Aankleden",
-        "aankleden"
-      ]
-    },
-    {
-      "voorbeeld": "Om mij heen kijkend in het huis ijsje eten",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "179. om mij heen kijken",
-        "178. Ijsje eten"
-      ]
-    },
-    {
-      "voorbeeld": "Omkleden en banden oppompen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "167. banden oppompen",
-        "155. omkleden"
-      ]
-    },
-    {
-      "voorbeeld": "Opstaan om banaan en mythylfenidaat en dan weer slapen",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "80. opstaan",
-        "36. slapen"
-      ]
-    },
-    {
-      "voorbeeld": "Plassen en banaan",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "166. plassen",
-        "61. plassen"
-      ]
-    },
-    {
-      "voorbeeld": "Plassen eten opwarmen",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "73. eten opwarmen",
-        "166. plassen",
-        "61. plassen"
-      ]
-    },
-    {
-      "voorbeeld": "Plassen muzidk lsuieren",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "166. plassen",
-        "61. plassen"
-      ]
-    },
-    {
-      "voorbeeld": "Plassen onno papa mama",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "166. plassen",
-        "61. plassen"
-      ]
-    },
-    {
-      "voorbeeld": "Plassen schoenen uit",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "200. schoenen uit",
-        "166. plassen",
-        "61. plassen"
-      ]
-    },
-    {
-      "voorbeeld": "Plassen water drinken",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "186. water drinken",
-        "166. plassen",
-        "61. plassen"
-      ]
-    },
-    {
-      "voorbeeld": "Poepen aankleden",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "10. Aankleden",
-        "aankleden"
-      ]
-    },
-    {
-      "voorbeeld": "Portfolio maken kletsen mees",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "kletsen mees",
-        "198. portfolio"
-      ]
-    },
-    {
-      "voorbeeld": "Rondlopen thuis en plassen",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "166. plassen",
-        "61. plassen"
-      ]
-    },
-    {
-      "voorbeeld": "Schoenen aan en essentials gepakt",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "221. essentials gepakt",
-        "76. schoenen aan"
-      ]
-    },
-    {
-      "voorbeeld": "Terug rondje winkelcentrum: schoenmaker en action",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "197. action",
-        "action"
-      ]
-    },
-    {
       "voorbeeld": "Treinreis cr  en lezen",
       "aantal_herhalingen": 1,
       "mogelijk_titels": [
@@ -488,43 +52,11 @@
       ]
     },
     {
-      "voorbeeld": "Uitkleden annelie eten opwarmen",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "73. eten opwarmen",
-        "160. uitkleden"
-      ]
-    },
-    {
       "voorbeeld": "Visialisaties lezen en plaat",
       "aantal_herhalingen": 1,
       "mogelijk_titels": [
         "lezen",
         "plaat"
-      ]
-    },
-    {
-      "voorbeeld": "Voortgang posten pillen en cola",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "243. Voortgang posten",
-        "128. pillen"
-      ]
-    },
-    {
-      "voorbeeld": "Wachten op eten kletsen met isa",
-      "aantal_herhalingen": 1,
-      "mogelijk_titels": [
-        "199. wachten",
-        "92. wachten"
-      ]
-    },
-    {
-      "voorbeeld": "Wateren Glas opruimen",
-      "aantal_herhalingen": 2,
-      "mogelijk_titels": [
-        "242. glas opruimen",
-        "wateren"
       ]
     }
   ]

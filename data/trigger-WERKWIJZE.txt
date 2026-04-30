@@ -1,0 +1,26 @@
+Werklijn: goedgekeurde triggers → Daglog-app
+=========================================
+
+1) Run (met SD) om kandidaten te verversen:
+   python3 data/build-trigger-kandidaten.py
+   → data/trigger-kandidaten.md  +  data/trigger-kandidaten-review.csv  (ook op SD: gegenereerde-hoofdtitels/)
+
+2) Doorlopen
+   - Open review.csv in Numbers/Excel, OF lees de .md (per ### hoofd titel).
+   - Kies korte zinnen die echt dezelfde bezigheid bedoelen als de canonieke titel.
+
+3) Alleen goedkeuringen in de app
+   - Vul data/triggers-goedgekeurd.json : onder "perCanonical" de exacte titel (zoals in de lijst) → array van trigger-strings.
+   - Voorbeeld:  "8. Seks": ["seks", "seks doen"]
+   - Geen ruis: wat je hier niet zet, komt niet in de app.
+
+4) Bundle bouwen
+   python3 data/verwerk-triggers-naar-bundle.py
+   → wijzigt ../triggers-bundle.js (zit naast index.html; staat in de zip)
+
+5) iPhone-map verversen
+   - Vervang triggers-bundle.js + app.js + index.html in je iCloud-map, of draai pack-zip.sh en kopieer opnieuw.
+
+6) Test
+   - Typ een alias: bij opslaan moet de canonieke titel in de dag komen.
+   - Suggesties (dropdown) combineren localStorage + goedgekeurde triggers.

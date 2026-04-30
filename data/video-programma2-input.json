@@ -1,0 +1,434 @@
+{
+  "gemaakt_op": "2026-04-28T21:51:23",
+  "bron_csv": "/Volumes/sdKAARTJ/tijdvideografiek project/data kopie/tijd tabbellen v2 excel cvc /29-maart-2026_data_tijdsblokken_194758.csv",
+  "samenvatting": {
+    "blokken_totaal": 68,
+    "hoofdtitels_gematcht": 19,
+    "blokken_via_segmentmapping": 0,
+    "blokken_ongekoppeld": 40
+  },
+  "items": [
+    {
+      "hoofdtitel": "scrollen",
+      "totaal_minuten": 79.0,
+      "blokken": 2,
+      "premiere_waarde_som": 65.7,
+      "voorbeelden": [
+        "Poep scrollen",
+        "scrollen"
+      ]
+    },
+    {
+      "hoofdtitel": "eten (11)",
+      "totaal_minuten": 62.0,
+      "blokken": 4,
+      "premiere_waarde_som": 82.2,
+      "voorbeelden": [
+        "Eten  New girl kijken",
+        "Mees annelie thee zetten eten",
+        "eten",
+        "Narnia en noodles eten en maken"
+      ]
+    },
+    {
+      "hoofdtitel": "knuffelen (118)",
+      "totaal_minuten": 54.0,
+      "blokken": 3,
+      "premiere_waarde_som": 66.9,
+      "voorbeelden": [
+        "Knuffelen in bed",
+        "Knuffelen in bed",
+        "Knuffelen in bed"
+      ]
+    },
+    {
+      "hoofdtitel": "slapen (36)",
+      "totaal_minuten": 50.0,
+      "blokken": 1,
+      "premiere_waarde_som": 37.3,
+      "voorbeelden": [
+        "Slapen"
+      ]
+    },
+    {
+      "hoofdtitel": "boekhouding (37)",
+      "totaal_minuten": 43.0,
+      "blokken": 1,
+      "premiere_waarde_som": 34.6,
+      "voorbeelden": [
+        "boekhouding"
+      ]
+    },
+    {
+      "hoofdtitel": "boodschappen",
+      "totaal_minuten": 32.0,
+      "blokken": 2,
+      "premiere_waarde_som": 39.8,
+      "voorbeelden": [
+        "boodschappen",
+        "boodschappen"
+      ]
+    },
+    {
+      "hoofdtitel": "drinken (16)",
+      "totaal_minuten": 30.0,
+      "blokken": 3,
+      "premiere_waarde_som": 49.0,
+      "voorbeelden": [
+        "Isa koffie drinken",
+        "Koffie gezet nu koffie drinken",
+        "Isa koffie drinken"
+      ]
+    },
+    {
+      "hoofdtitel": "geldzaken (68)",
+      "totaal_minuten": 25.0,
+      "blokken": 1,
+      "premiere_waarde_som": 26.4,
+      "voorbeelden": [
+        "geldzaken"
+      ]
+    },
+    {
+      "hoofdtitel": "wateren",
+      "totaal_minuten": 25.0,
+      "blokken": 1,
+      "premiere_waarde_som": 26.4,
+      "voorbeelden": [
+        "wateren"
+      ]
+    },
+    {
+      "hoofdtitel": "iets zoeken (126)",
+      "totaal_minuten": 22.0,
+      "blokken": 1,
+      "premiere_waarde_som": 24.7,
+      "voorbeelden": [
+        "Ontbijt maken pluk iets zoeken"
+      ]
+    },
+    {
+      "hoofdtitel": "luisterboek uitzoeken (259)",
+      "totaal_minuten": 20.0,
+      "blokken": 1,
+      "premiere_waarde_som": 23.6,
+      "voorbeelden": [
+        "Luisterboek uitzoeken"
+      ]
+    },
+    {
+      "hoofdtitel": "new girl kijken (256)",
+      "totaal_minuten": 16.0,
+      "blokken": 1,
+      "premiere_waarde_som": 21.1,
+      "voorbeelden": [
+        "New girl kijken"
+      ]
+    },
+    {
+      "hoofdtitel": "plassen (166)",
+      "totaal_minuten": 11.0,
+      "blokken": 1,
+      "premiere_waarde_som": 17.5,
+      "voorbeelden": [
+        "Plassen en banaan"
+      ]
+    },
+    {
+      "hoofdtitel": "bed opmaken (62)",
+      "totaal_minuten": 9.0,
+      "blokken": 1,
+      "premiere_waarde_som": 15.8,
+      "voorbeelden": [
+        "Bed opmaken netjes laatste plasje"
+      ]
+    },
+    {
+      "hoofdtitel": "schoenen aan (76)",
+      "totaal_minuten": 5.0,
+      "blokken": 1,
+      "premiere_waarde_som": 11.8,
+      "voorbeelden": [
+        "Isa schoenen aan"
+      ]
+    },
+    {
+      "hoofdtitel": "mama bellen (253)",
+      "totaal_minuten": 4.0,
+      "blokken": 1,
+      "premiere_waarde_som": 10.5,
+      "voorbeelden": [
+        "Mama bellen"
+      ]
+    },
+    {
+      "hoofdtitel": "pillen (128)",
+      "totaal_minuten": 4.0,
+      "blokken": 1,
+      "premiere_waarde_som": 10.5,
+      "voorbeelden": [
+        "Pillen besteld en pillen"
+      ]
+    },
+    {
+      "hoofdtitel": "aankleden",
+      "totaal_minuten": 3.0,
+      "blokken": 1,
+      "premiere_waarde_som": 9.1,
+      "voorbeelden": [
+        "aankleden"
+      ]
+    },
+    {
+      "hoofdtitel": "plukpil",
+      "totaal_minuten": 3.0,
+      "blokken": 1,
+      "premiere_waarde_som": 9.1,
+      "voorbeelden": [
+        "plukpil"
+      ]
+    }
+  ],
+  "ongekoppeld_sample": [
+    {
+      "eindtijd": "09:30",
+      "beschrijving": "wakker",
+      "minuten": 0.0,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "10:28",
+      "beschrijving": "Ontbijt maken liftmoment annelie",
+      "minuten": 17.0,
+      "premiere_waarde": 21.7
+    },
+    {
+      "eindtijd": "12:15",
+      "beschrijving": "pagga",
+      "minuten": 28.0,
+      "premiere_waarde": 27.9
+    },
+    {
+      "eindtijd": "12:17",
+      "beschrijving": "Lul schoon",
+      "minuten": 2.0,
+      "premiere_waarde": 7.5
+    },
+    {
+      "eindtijd": "12:53",
+      "beschrijving": "cr",
+      "minuten": 36.0,
+      "premiere_waarde": 31.6
+    },
+    {
+      "eindtijd": "13:15",
+      "beschrijving": "cr",
+      "minuten": 18.0,
+      "premiere_waarde": 22.4
+    },
+    {
+      "eindtijd": "13:25",
+      "beschrijving": "banaan",
+      "minuten": 7.0,
+      "premiere_waarde": 13.9
+    },
+    {
+      "eindtijd": "14:05",
+      "beschrijving": "pagga",
+      "minuten": 15.0,
+      "premiere_waarde": 20.4
+    },
+    {
+      "eindtijd": "16:32",
+      "beschrijving": "Isa",
+      "minuten": 25.0,
+      "premiere_waarde": 26.4
+    },
+    {
+      "eindtijd": "16:47",
+      "beschrijving": "?",
+      "minuten": 4.0,
+      "premiere_waarde": 10.5
+    },
+    {
+      "eindtijd": "16:57",
+      "beschrijving": "Plas mees",
+      "minuten": 7.0,
+      "premiere_waarde": 13.9
+    },
+    {
+      "eindtijd": "17:19",
+      "beschrijving": "isa",
+      "minuten": 22.0,
+      "premiere_waarde": 24.7
+    },
+    {
+      "eindtijd": "17:35",
+      "beschrijving": "Dag edit",
+      "minuten": 16.0,
+      "premiere_waarde": 21.1
+    },
+    {
+      "eindtijd": "17:47",
+      "beschrijving": "placeholders",
+      "minuten": 12.0,
+      "premiere_waarde": 18.3
+    },
+    {
+      "eindtijd": "17:59",
+      "beschrijving": "lopen",
+      "minuten": 7.0,
+      "premiere_waarde": 13.9
+    },
+    {
+      "eindtijd": "18:29",
+      "beschrijving": "lopen",
+      "minuten": 4.0,
+      "premiere_waarde": 10.5
+    },
+    {
+      "eindtijd": "18:43",
+      "beschrijving": "lopen",
+      "minuten": 8.0,
+      "premiere_waarde": 14.9
+    },
+    {
+      "eindtijd": "18:45",
+      "beschrijving": "isa",
+      "minuten": 2.0,
+      "premiere_waarde": 7.5
+    },
+    {
+      "eindtijd": "19:43",
+      "beschrijving": "Isa koken",
+      "minuten": 58.0,
+      "premiere_waarde": 40.1
+    },
+    {
+      "eindtijd": "20:40",
+      "beschrijving": "Dag edit",
+      "minuten": 26.0,
+      "premiere_waarde": 26.9
+    },
+    {
+      "eindtijd": "21:04",
+      "beschrijving": "Isa mees",
+      "minuten": 5.0,
+      "premiere_waarde": 11.8
+    },
+    {
+      "eindtijd": "21:31",
+      "beschrijving": "Dag edit",
+      "minuten": 27.0,
+      "premiere_waarde": 27.4
+    },
+    {
+      "eindtijd": "21:59",
+      "beschrijving": "Isa mees",
+      "minuten": 28.0,
+      "premiere_waarde": 27.9
+    },
+    {
+      "eindtijd": "22:18",
+      "beschrijving": "Dag edit",
+      "minuten": 19.0,
+      "premiere_waarde": 23.0
+    },
+    {
+      "eindtijd": "22:56",
+      "beschrijving": "Annelie mees isa",
+      "minuten": 19.0,
+      "premiere_waarde": 23.0
+    },
+    {
+      "eindtijd": "23:03",
+      "beschrijving": "Annelie mees",
+      "minuten": 7.0,
+      "premiere_waarde": 13.9
+    },
+    {
+      "eindtijd": "23:18",
+      "beschrijving": "Tanden poetsen plas",
+      "minuten": 6.0,
+      "premiere_waarde": 12.9
+    },
+    {
+      "eindtijd": "23:55",
+      "beschrijving": "Filmpje kijken delerium dacht ik met annelie tot annelie het te eng vond",
+      "minuten": 28.0,
+      "premiere_waarde": 27.9
+    },
+    {
+      "eindtijd": "01:52",
+      "beschrijving": "Cr poepen",
+      "minuten": 43.0,
+      "premiere_waarde": 34.6
+    },
+    {
+      "eindtijd": "03:03",
+      "beschrijving": "Narnia luisteren",
+      "minuten": 60.0,
+      "premiere_waarde": 40.8
+    },
+    {
+      "eindtijd": "Activiteit",
+      "beschrijving": "Totaal Duur (min)",
+      "minuten": 0.0,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "Dag edit",
+      "beschrijving": "88",
+      "minuten": 6.1111,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "Knuffelen in bed",
+      "beschrijving": "54",
+      "minuten": 3.75,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "cr",
+      "beschrijving": "54",
+      "minuten": 3.75,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "Isa",
+      "beschrijving": "49",
+      "minuten": 3.4028,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "pagga",
+      "beschrijving": "43",
+      "minuten": 2.9861,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "Isa mees",
+      "beschrijving": "33",
+      "minuten": 2.2917,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "boodschappen",
+      "beschrijving": "32",
+      "minuten": 2.2222,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "lopen",
+      "beschrijving": "19",
+      "minuten": 1.3194,
+      "premiere_waarde": null
+    },
+    {
+      "eindtijd": "Isa koffie drinken",
+      "beschrijving": "16",
+      "minuten": 1.1111,
+      "premiere_waarde": null
+    }
+  ]
+}

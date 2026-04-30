@@ -3,6 +3,7 @@
 Bouwt hoofdtitels-overzicht uit:
 - data kopie/Placeholderlijst kopie.docx (plain text via textutil)
 - alle videobestandsnamen onder time stamp vertaalvideos op SD-kaart
+  (map `beginprocesresultaat` enz. in die boom worden genegeerd)
 
 Aanroep: python3 build-hoofdtitels-overzicht.py
 Pad naar SD-kaart staat in SD_ROOT (of env SD_ROOT).
@@ -57,6 +58,7 @@ def docx_to_text(p: Path) -> str:
 def parse_placeholder_dict(raw: str) -> dict[int, str]:
     """
     Eén regel per item: 8. Seks / 10 Aankleden / 141met foo → 141, met …
+    Output per nummer: omschrijving (8) i.p.v. 8. omschrijving.
     """
     out: dict[int, str] = {}
     for line in raw.splitlines():
@@ -75,11 +77,24 @@ def parse_placeholder_dict(raw: str) -> dict[int, str]:
         rest = re.sub(r"\s+", " ", rest.strip().rstrip(",").rstrip(".").strip())
         if not rest:
             continue
-        out[n] = f"{n}. {rest}"
+        # Nummer achter de omschrijving: beter alfabetisch terugzoeken (Aankleden (10) i.p.v. 10. Aankleden)
+        out[n] = f"{rest} ({n})"
     return out
 
 
 VIDEO_EXTS = (".mp4", ".m4v", ".mov", ".mpg", ".mpeg", ".webm", ".MP4", ".M4V", ".MOV", ".Webm")
+
+# Oude Premier-work / kopieën die niet in de titellijs horen (case-insensitive op mapnaam)
+VIDEO_IGNORE_DIR_NAMES = frozenset(
+    {
+        "beginprocesresultaat",
+    }
+)
+_VIDEO_IGNORE_LOWER = frozenset(n.lower() for n in VIDEO_IGNORE_DIR_NAMES)
+
+
+def _path_has_ignored_subdir(p: Path) -> bool:
+    return any(part.lower() in _VIDEO_IGNORE_LOWER for part in p.parts)
 
 
 def strip_trailing_video_exts(filename: str) -> str:
@@ -112,6 +127,8 @@ def list_video_paths(base: Path) -> list[Path]:
             continue
         if p.name.startswith("._"):
             continue
+        if _path_has_ignored_subdir(p):
+            continue
         r.append(p)
     return sorted(r, key=lambda x: (str(x).lower()))
 
@@ -130,7 +147,7 @@ def _pure_numeric_titel(
             f"— *gereserveerd, nog geen titel* (#{n}; boven huidig lijstmaximum {ph_max}) —",
             False,
         )
-    return f"{n}. (niet in Placeholderlijst .docx)", True
+    return f"(niet in Placeholderlijst .docx) ({n})", True
 
 
 def canonical_from_basename(name: str, ph: dict[int, str], ph_max: int) -> tuple[str, bool]:
@@ -176,10 +193,17 @@ def canonical_from_basename(name: str, ph: dict[int, str], ph_max: int) -> tuple
 
 def run() -> int:
     if not Path(SD_ROOT).is_dir():
-        print("SD-kaart niet gemount of pad onjuist:", SD_ROOT, file=sys.stderr)
-        print("Zet env SD_ROOT naar …/tijdvideografiek project", file=sys.stderr)
+        msg = (
+            f"Fout: map bestaat niet: {SD_ROOT}\n"
+            f"Zet de SD-kaart in of stel in: "
+            f'export SD_ROOT="/Volumes/sdKAARTJ/tijdvideografiek project"\n'
+            f"Controleer met: ls /Volumes/"
+        )
+        print(msg, flush=True)
+        print(msg, file=sys.stderr, flush=True)
         return 1
 
+    print("Start: hoofdtitels-overzicht (leest SD, videos scannen)…", flush=True)
     raw = docx_to_text(DOCX) if DOCX.is_file() else ""
     ph = parse_placeholder_dict(raw)
     ph_max = max(ph.keys(), default=0)
@@ -220,7 +244,7 @@ def run() -> int:
         f"- Mappen: `{VIDEO_BASE}` — **{len(videos)}** videobestand(en) (`.mp4` / `.mov` / `.m4v`); geen `._`-bestanden."
     )
     lines.append("")
-    lines.append("Korte uitleg: nummers enkel in de bestandsnaam (`8.mp4`) worden als titel de regel uit de **placeholderlijst**; namen eindigend op een koppelnummer (`… 200`, `slapen36`) proberen hetzelfde; overige blijven staan op **bestandsnaam (zonder extensie)**.")
+    lines.append("Korte uitleg: nummers enkel in de bestandsnaam (`8.mp4`) worden als titel de regel uit de **placeholderlijst** (in dit overzicht: omschrijving eerst, placeholdernummer laatst, bv. `Seks (8)`). Namen eindigend op een koppelnummer (`… 200`, `slapen36`) proberen hetzelfde; overige blijven staan op **bestandsnaam (zonder extensie)**.")
     lines.append(
         f"**Zonder titel in de lijst:** bestanden die alleen een cijfer zijn **hoger** dan het actuele maximum in de Placeholderlijst (**{ph_max}**), zijn lege, vooraf geëxporteerde plekken; zij komen **niet** in de gecombineerde titellijst tot de regel in de .docx staat."
     )
@@ -293,11 +317,11 @@ def run() -> int:
         except OSError as e:
             print("Waarschuwing: kopiëren naar SD", export_dir, "—", e, file=sys.stderr)
 
-    print("Geschreven (project):", out_md, out_txt, sep="\n  ", end="")
+    print("Klaar. Geschreven (project):", out_md, out_txt, sep="\n  ", end="", flush=True)
     if export_dir:
-        print("\n  (SD) :", export_dir, sep="")
+        print("\n  (SD) :", export_dir, sep="", flush=True)
     else:
-        print()
+        print(flush=True)
     return 0
 
 
